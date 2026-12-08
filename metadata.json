@@ -1,0 +1,6 @@
+{
+  "name": "OVRA — Video Editing & Color Grading Studio",
+  "description": "Owning Visions. Raising Artistry. Bespoke video editing and cinema color grading for luxury weddings, brand commercials, and live events.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

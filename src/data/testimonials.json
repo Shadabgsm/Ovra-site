@@ -1,0 +1,50 @@
+[
+  {
+    "id": "test-1",
+    "quote": "We handed OVRA three days of mixed Sony and Canon wedding footage shot under harsh hall spotlights. They matched every angle seamlessly, preserved natural skin tones, and delivered a teaser our family still replays every week.",
+    "author": "Sharmila & Sujay Menon",
+    "role": "Wedding Film Clients",
+    "organization": "Chennai",
+    "projectType": "Wedding Feature & Teaser"
+  },
+  {
+    "id": "test-2",
+    "quote": "Before working with OVRA, our bridal lookbook films felt disconnected from our editorial stills. Their pacing and restrained color grade gave our launch campaign the exact quiet luxury tone we needed across Reels and showroom screens.",
+    "author": "Kavitha Subramanian",
+    "role": "Creative Director",
+    "organization": "Kaveri Heritage Atelier",
+    "projectType": "Commercial Campaign & Color"
+  },
+  {
+    "id": "test-3",
+    "quote": "As a wedding cinematography house handling peak-season deadlines, outsourcing post-production used to feel risky. OVRA adopted our narrative style from cut one and shortened our client delivery window from six weeks to ten days.",
+    "author": "Arjun Krishnan",
+    "role": "Lead Cinematographer",
+    "organization": "AK Stories Collective",
+    "projectType": "Post-Production Partner"
+  },
+  {
+    "id": "test-4",
+    "quote": "Our cultural gala had unpredictable tungsten stage washes and fast performances. OVRA turned raw multi-cam files into a 90-second aftermovie in 48 hours that helped double our sponsor inquiries for next season.",
+    "author": "Meenakshi Raghavan",
+    "role": "Event Producer",
+    "organization": "Meridian Cultural Foundation",
+    "projectType": "Live Event Aftermovie"
+  },
+  {
+    "id": "test-5",
+    "quote": "Their color suite saved an overcast outdoor fashion shoot. Without making the skin look artificial, OVRA added subtle 35mm contrast and warm highlight roll-off that elevated every frame of our autumn collection.",
+    "author": "Rohan Deshmukh",
+    "role": "Film Director",
+    "organization": "Atelier Lumière",
+    "projectType": "Dedicated Color Grading"
+  },
+  {
+    "id": "test-6",
+    "quote": "Every reel cut came back with sharp sound design and rhythmic transitions that held viewer retention past the first three seconds. Our organic Instagram reach grew noticeably within the first month of launching their edits.",
+    "author": "Neha Chandrasekhar",
+    "role": "Brand Manager",
+    "organization": "Aarna Fine Jewels",
+    "projectType": "Social Content & Reels"
+  }
+]

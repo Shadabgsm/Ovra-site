@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ovra-cream: #FAF3EB;
+    --ovra-cream-soft: #F2E8DC;
+    --ovra-hairline-light: #DFD3C3;
+    --ovra-ink: #141413;
+    --ovra-obsidian: #0D0D0C;
+    --ovra-charcoal: #1A1917;
+    --ovra-hairline-dark: #272522;
+    --ovra-muted-light: #615A52;
+    --ovra-muted-dark: #9E978E;
+    --ovra-accent: #8C7355;
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--ovra-obsidian);
+    color: var(--ovra-cream);
+  }
+
+  .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

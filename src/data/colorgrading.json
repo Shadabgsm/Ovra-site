@@ -1,0 +1,77 @@
+{
+  "mainClip": {
+    "id": "main-grade",
+    "index": "00",
+    "title": "Signature Wedding Feature Grade",
+    "lookName": "OVRA Warm Ivory Print",
+    "pipeline": "ACEScct · 35mm Print Emulation",
+    "rawVideoUrl": "/assets/aistudio/AQNAN6Xs8XRv-PrGdVvlIJAZyzH8eM-pGEncs0WxCnlsTvL_7lbK9SzzQ6GghuYNedGiIf4Hmi7A1BJvjwSzuvx94lSwuSvET-0cJQM_1fb2e303.mp4",
+    "gradedVideoUrl": "/assets/aistudio/AQNAN6Xs8XRv-PrGdVvlIJAZyzH8eM-pGEncs0WxCnlsTvL_7lbK9SzzQ6GghuYNedGiIf4Hmi7A1BJvjwSzuvx94lSwuSvET-0cJQM_1fb2e303.mp4",
+    "posterImage": "/assets/frames/color_grade_poster_upright.jpg",
+    "needsCounterClockwiseRotation": true,
+    "rawCssFilter": "saturate(0.38) contrast(0.76) brightness(1.06)",
+    "gradedCssFilter": "saturate(1.14) contrast(1.1) brightness(1.01)"
+  },
+  "subVideos": [
+    {
+      "id": "sub-petals",
+      "index": "01",
+      "title": "Rose Petal Daylight",
+      "lookName": "Soft Film Halation",
+      "pipeline": "S-Log3 → Warm Coral Roll-Off",
+      "rawVideoUrl": "/assets/aistudio/karthik.mp4",
+      "gradedVideoUrl": "/assets/aistudio/karthik.mp4",
+      "posterImage": "/assets/frames/color_sub_petals.jpg",
+      "needsCounterClockwiseRotation": false,
+      "startTime": 4.0,
+      "endTime": 7.4,
+      "rawCssFilter": "saturate(0.34) contrast(0.74) brightness(1.08)",
+      "gradedCssFilter": "saturate(1.22) contrast(1.12) sepia(0.06) brightness(1.01)"
+    },
+    {
+      "id": "sub-ceremony",
+      "index": "02",
+      "title": "Sacred Ceremony & Gold",
+      "lookName": "Kodak 2383 Rich Skin",
+      "pipeline": "ACEScct · Mixed Tungsten Recovery",
+      "rawVideoUrl": "/assets/aistudio/RAM.mp4",
+      "gradedVideoUrl": "/assets/aistudio/RAM.mp4",
+      "posterImage": "/assets/frames/color_sub_ceremony.jpg",
+      "needsCounterClockwiseRotation": false,
+      "startTime": 7.6,
+      "endTime": 11.4,
+      "rawCssFilter": "saturate(0.32) contrast(0.75) brightness(1.07)",
+      "gradedCssFilter": "saturate(1.18) contrast(1.15) sepia(0.08) brightness(0.99)"
+    },
+    {
+      "id": "sub-studio",
+      "index": "03",
+      "title": "Studio Bridal Portrait",
+      "lookName": "Velvet Obsidian Contrast",
+      "pipeline": "DaVinci WG · Highlight Sculpting",
+      "rawVideoUrl": "/assets/aistudio/AQNAN6Xs8XRv-PrGdVvlIJAZyzH8eM-pGEncs0WxCnlsTvL_7lbK9SzzQ6GghuYNedGiIf4Hmi7A1BJvjwSzuvx94lSwuSvET-0cJQM_1fb2e303.mp4",
+      "gradedVideoUrl": "/assets/aistudio/AQNAN6Xs8XRv-PrGdVvlIJAZyzH8eM-pGEncs0WxCnlsTvL_7lbK9SzzQ6GghuYNedGiIf4Hmi7A1BJvjwSzuvx94lSwuSvET-0cJQM_1fb2e303.mp4",
+      "posterImage": "/assets/frames/color_sub_studio.jpg",
+      "needsCounterClockwiseRotation": true,
+      "startTime": 18.6,
+      "endTime": 22.8,
+      "rawCssFilter": "saturate(0.30) contrast(0.74) brightness(1.09)",
+      "gradedCssFilter": "saturate(1.10) contrast(1.20) sepia(0.05) brightness(0.98)"
+    },
+    {
+      "id": "sub-grand-hall",
+      "index": "04",
+      "title": "Chandelier Ballroom Gala",
+      "lookName": "Champagne Editorial",
+      "pipeline": "LogC4 → Specular Gold Balance",
+      "rawVideoUrl": "/assets/aistudio/WhatsApp_Video_2026-11-16_at_6.45.22_PM_bb682f9e.mp4",
+      "gradedVideoUrl": "/assets/aistudio/WhatsApp_Video_2026-11-16_at_6.45.22_PM_bb682f9e.mp4",
+      "posterImage": "/assets/frames/frame_silk_heritage.jpg",
+      "needsCounterClockwiseRotation": false,
+      "startTime": 0.2,
+      "endTime": 9.8,
+      "rawCssFilter": "saturate(0.30) contrast(0.74) brightness(1.08)",
+      "gradedCssFilter": "saturate(1.16) contrast(1.14) sepia(0.10) brightness(1.00)"
+    }
+  ]
+}
