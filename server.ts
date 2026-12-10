@@ -73,7 +73,7 @@ async function forwardToFormNX(payload: {
   const pageRes = await fetch(FORMNX_PAGE_URL, {
     method: 'GET',
     headers: {
-      'User-Agent': 'Mozilla/5.0 (compatible; OVRAStudio/1.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; ovracreatives/1.0)',
       Accept: 'text/html,application/xhtml+xml',
     },
   });
@@ -127,7 +127,7 @@ async function forwardToFormNX(payload: {
       Cookie: cookieHeader,
       Origin: FORMNX_ORIGIN,
       Referer: FORMNX_PAGE_URL,
-      'User-Agent': 'Mozilla/5.0 (compatible; OVRAStudio/1.0)',
+      'User-Agent': 'Mozilla/5.0 (compatible; ovracreatives/1.0)',
     },
     body: JSON.stringify({ form_data: params.toString() }),
   });
@@ -250,7 +250,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`OVRA Studio server listening on http://0.0.0.0:${PORT}`);
+    console.log(`ovracreatives server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

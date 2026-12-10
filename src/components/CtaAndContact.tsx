@@ -61,7 +61,7 @@ export function CtaAndContact() {
     const bodyText = `Inquiry from ${name.trim()} (${email.trim()})\nProject Type: ${projectType}\nDetails: ${message.trim()}`;
     const whatsappHref = buildWhatsAppUrl(bodyText);
     const mailtoHref = `mailto:${STUDIO_CONFIG.email}?subject=${encodeURIComponent(
-      `OVRA Studio Inquiry — ${projectType}`
+      `ovracreatives Studio Inquiry — ${projectType}`
     )}&body=${encodeURIComponent(bodyText)}`;
 
     if (STUDIO_CONFIG.inquiryEndpoint.trim().length > 0) {

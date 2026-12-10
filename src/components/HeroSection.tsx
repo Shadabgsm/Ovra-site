@@ -103,7 +103,7 @@ export function HeroSection({ onCategorySelect }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#0D0D0C] text-[#FAF3EB] flex items-end"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#0D0D0C] text-[#FAF3EB] flex items-center justify-center sm:items-end sm:justify-start"
     >
       {/* Background */}
       <AnimatePresence mode="sync">
@@ -130,7 +130,7 @@ export function HeroSection({ onCategorySelect }: HeroSectionProps) {
           ) : (
             <img
               src={current.image}
-              alt={`${current.eyebrow} — OVRA Studio`}
+              alt={`${current.eyebrow} — ovracreatives`}
               className="h-full w-full object-cover object-center"
             />
           )}
@@ -139,10 +139,10 @@ export function HeroSection({ onCategorySelect }: HeroSectionProps) {
 
       {/* Overlays */}
       <div className="absolute inset-0 bg-[#0D0D0C]/45" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0C]/90 via-[#0D0D0C]/25 to-[#0D0D0C]/50" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0C]/90 via-[#0D0D0C]/35 to-[#0D0D0C]/75 sm:via-[#0D0D0C]/25 sm:to-[#0D0D0C]/50" />
 
-      {/* Right-Side Centered Left / Right Carousel Arrow Buttons */}
-      <div className="absolute z-20 top-1/2 -translate-y-1/2 right-4 sm:right-10 flex items-center gap-2.5">
+      {/* Left / Right Carousel Arrow Buttons: Bottom-Right on Mobile, Right-Center on Desktop */}
+      <div className="absolute z-20 bottom-6 right-5 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:right-10 flex items-center gap-2 sm:gap-2.5">
         <button
           type="button"
           onClick={previous}
@@ -162,8 +162,8 @@ export function HeroSection({ onCategorySelect }: HeroSectionProps) {
         </button>
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-10 pr-28 sm:pr-40 pt-32 pb-32 sm:pb-36">
+      {/* Content: Centered on Mobile, Bottom-Left Editorial Alignment on Laptop/PC */}
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 pt-28 pb-24 sm:px-10 sm:pr-40 sm:pt-32 sm:pb-36">
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
@@ -171,35 +171,35 @@ export function HeroSection({ onCategorySelect }: HeroSectionProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.65 }}
-            className="max-w-3xl"
+            className="mx-auto max-w-3xl text-center sm:mx-0 sm:text-left"
           >
-            <p className="text-[11px] font-medium tracking-[0.22em] text-[#FAF3EB]/75 mb-5">
+            <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.22em] text-[#FAF3EB]/80 mb-4 sm:mb-5">
               {current.eyebrow}
             </p>
 
             <h1
-              className="font-display text-5xl sm:text-7xl lg:text-[84px] font-normal leading-[0.98] tracking-[-0.02em]"
+              className="font-display text-4xl sm:text-7xl lg:text-[84px] font-normal leading-[1.02] sm:leading-[0.98] tracking-[-0.02em]"
               style={{ textWrap: 'balance' }}
             >
               {current.title}
             </h1>
 
-            <p className="mt-6 max-w-lg text-[15px] sm:text-base leading-relaxed text-[#FAF3EB]/80">
+            <p className="mt-4 sm:mt-6 mx-auto sm:mx-0 max-w-lg text-sm sm:text-base leading-relaxed text-[#FAF3EB]/80">
               {current.description}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-7 sm:mt-9 flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4">
               <a
                 href="#work"
                 onClick={() => onCategorySelect?.(current.category)}
-                className="inline-flex items-center justify-center px-6 py-3.5 text-xs font-medium tracking-[0.12em] uppercase text-[#0D0D0C] bg-[#FAF3EB] hover:bg-[#EAE0D3] transition-colors min-h-[44px]"
+                className="inline-flex items-center justify-center px-5 sm:px-6 py-3 sm:py-3.5 text-xs font-medium tracking-[0.12em] uppercase text-[#0D0D0C] bg-[#FAF3EB] hover:bg-[#EAE0D3] transition-colors min-h-[44px]"
               >
                 {current.primary}
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center px-6 py-3.5 text-xs font-medium tracking-[0.12em] uppercase border border-[#FAF3EB]/50 hover:bg-[#FAF3EB]/10 transition-colors min-h-[44px]"
+                className="inline-flex items-center justify-center px-5 sm:px-6 py-3 sm:py-3.5 text-xs font-medium tracking-[0.12em] uppercase border border-[#FAF3EB]/50 hover:bg-[#FAF3EB]/10 transition-colors min-h-[44px]"
               >
                 {current.secondary}
               </a>
@@ -209,8 +209,8 @@ export function HeroSection({ onCategorySelect }: HeroSectionProps) {
       </div>
 
       {/* Bottom Slide Indicators */}
-      <div className="absolute z-20 bottom-8 left-5 right-5 sm:left-10 sm:right-10 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="absolute z-20 bottom-6 left-5 right-28 sm:bottom-8 sm:left-10 sm:right-10 min-h-10 sm:min-h-0 flex items-center justify-between">
+        <div className="flex items-center gap-2 sm:gap-3">
           {slides.map((slide, index) => (
             <button
               key={slide.eyebrow}
@@ -218,18 +218,18 @@ export function HeroSection({ onCategorySelect }: HeroSectionProps) {
               onClick={() => selectSlide(index)}
               aria-label={`Go to ${slide.eyebrow}`}
               className={`h-[3px] transition-all duration-500 cursor-pointer ${active === index
-                  ? 'w-12 bg-[#FAF3EB]'
-                  : 'w-6 bg-[#FAF3EB]/35 hover:bg-[#FAF3EB]/70'
+                  ? 'w-8 sm:w-12 bg-[#FAF3EB]'
+                  : 'w-4 sm:w-6 bg-[#FAF3EB]/35 hover:bg-[#FAF3EB]/70'
                 }`}
             />
           ))}
-          <span className="ml-3 text-xs tracking-widest text-[#FAF3EB]/70">
+          <span className="ml-2 sm:ml-3 text-[11px] sm:text-xs tracking-widest text-[#FAF3EB]/70 whitespace-nowrap">
             0{active + 1} / 0{slides.length}
           </span>
         </div>
 
         {/* <span className="hidden sm:inline-block text-[11px] font-medium tracking-[0.2em] uppercase text-[#FAF3EB]/65">
-          {active === 0 ? 'OVRA Studio' : current.category}
+          {active === 0 ? 'ovracreatives' : current.category}
         </span> */}
       </div>
     </section>

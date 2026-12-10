@@ -74,7 +74,7 @@ export const BRAND_FULL_EMBLEM_SRC = '/assets/ovra-full-dark.png';
  * Studio configuration — replace placeholders with live studio contacts.
  */
 export const STUDIO_CONFIG = {
-  brandName: 'OVRA',
+  brandName: 'ovracreatives',
   brandTagline: 'Owning Visions. Raising Artistry',
   whatsappPhone: '919360878090',
   instagramUsername: 'faizan_saqinsta',
@@ -113,24 +113,38 @@ export function getInstagramEmbedUrl(url: string): string | null {
 }
 
 /**
+ * Extracts the Google Drive file ID from a share/view/open/download URL.
+ */
+export function extractGoogleDriveFileId(url?: string): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!/drive(?:\.usercontent)?\.google\.com/i.test(trimmed)) return null;
+
+  const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i);
+  if (fileMatch?.[1]) return fileMatch[1];
+
+  const queryMatch = trimmed.match(/[?&]id=([A-Za-z0-9_-]+)/i);
+  if (queryMatch?.[1]) return queryMatch[1];
+
+  return null;
+}
+
+/**
+ * Converts a Google Drive share link into a direct byte-range streamable MP4 URL.
+ */
+export function getGoogleDriveDirectVideoUrl(url?: string): string | null {
+  const fileId = extractGoogleDriveFileId(url);
+  if (!fileId) return null;
+  return `https://drive.usercontent.google.com/download?id=${fileId}&export=download`;
+}
+
+/**
  * Converts a Google Drive share/view/open link into an embeddable preview URL.
  */
 export function getGoogleDrivePreviewUrl(url?: string): string | null {
-  if (!url) return null;
-  const trimmed = url.trim();
-  if (!/drive\.google\.com/i.test(trimmed)) return null;
-
-  const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i);
-  if (fileMatch?.[1]) {
-    return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
-  }
-
-  const queryMatch = trimmed.match(/[?&]id=([A-Za-z0-9_-]+)/i);
-  if (queryMatch?.[1]) {
-    return `https://drive.google.com/file/d/${queryMatch[1]}/preview`;
-  }
-
-  return null;
+  const fileId = extractGoogleDriveFileId(url);
+  if (!fileId) return null;
+  return `https://drive.google.com/file/d/${fileId}/preview`;
 }
 
 /**

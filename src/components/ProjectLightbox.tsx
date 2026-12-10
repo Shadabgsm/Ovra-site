@@ -1,13 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { ExternalLink, Instagram, MessageCircle, X } from 'lucide-react';
 import {
   HERO_VIDEO_SRC,
   PortfolioItem,
   buildWhatsAppUrl,
+  getGoogleDriveDirectVideoUrl,
   getGoogleDrivePreviewUrl,
   getInstagramEmbedUrl,
   getInstagramProfileUrl,
 } from '../data/studioData';
+import { ResponsiveVideoPlayer } from './ResponsiveVideoPlayer';
 
 interface ProjectLightboxProps {
   project: PortfolioItem | null;
@@ -15,7 +17,11 @@ interface ProjectLightboxProps {
 }
 
 export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    setVideoFailed(false);
+  }, [project?.id]);
 
   useEffect(() => {
     if (!project) return;
@@ -26,24 +32,13 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [project, onClose]);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !project) return;
-    const handleLoaded = () => {
-      if (!project.videoUrl) {
-        video.currentTime = project.videoPreviewStart;
-      }
-      void video.play().catch(() => {});
-    };
-    video.addEventListener('loadedmetadata', handleLoaded);
-    if (video.readyState >= 1) handleLoaded();
-    return () => video.removeEventListener('loadedmetadata', handleLoaded);
-  }, [project]);
-
   if (!project) return null;
 
+  const driveDirectVideoUrl = getGoogleDriveDirectVideoUrl(project.videoUrl);
   const drivePreviewUrl = getGoogleDrivePreviewUrl(project.videoUrl);
-  const directVideoSrc = project.videoUrl && !drivePreviewUrl ? project.videoUrl : null;
+  const directVideoSrc =
+    driveDirectVideoUrl ??
+    (project.videoUrl && !drivePreviewUrl ? project.videoUrl : null);
   const instagramEmbedUrl = getInstagramEmbedUrl(project.instagramUrl);
   const embedUrl = drivePreviewUrl ?? instagramEmbedUrl;
   const instagramLink = instagramEmbedUrl ? project.instagramUrl : getInstagramProfileUrl();
@@ -56,13 +51,13 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0D0C]/95 p-4 sm:p-8 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0D0C]/95 p-3 sm:p-8 overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div className="relative w-full max-w-4xl bg-[#141413] text-[#FAF3EB] border border-[#272522] my-auto">
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-[#272522]">
+        <div className="flex items-center justify-between gap-4 px-4 sm:px-7 py-3.5 sm:py-4 border-b border-[#272522]">
           <span className="text-xs font-medium text-[#9E978E]">
             {project.category}
           </span>
@@ -77,22 +72,19 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
         </div>
 
         <div className="relative w-full bg-black flex items-center justify-center">
-          {directVideoSrc ? (
-            <div className="w-full max-w-[440px] h-[75vh] bg-black">
-              <video
-                ref={videoRef}
+          {directVideoSrc && !videoFailed ? (
+            <div className="w-full max-w-[440px] h-[65vh] sm:h-[75vh] bg-black">
+              <ResponsiveVideoPlayer
                 src={directVideoSrc}
                 poster={project.thumbnail}
-                controls
-                autoPlay
-                loop
-                playsInline
-                style={{ filter: project.cssGradeFilter }}
-                className="h-full w-full object-contain"
+                title={project.title}
+                cssFilter={project.cssGradeFilter}
+                objectFit="contain"
+                onError={() => setVideoFailed(true)}
               />
             </div>
           ) : embedUrl ? (
-            <div className="w-full max-w-[440px] h-[75vh] py-2">
+            <div className="w-full max-w-[440px] h-[65vh] sm:h-[75vh] py-2">
               <iframe
                 src={embedUrl}
                 title={`${project.title} — Reel Player`}
@@ -103,15 +95,13 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
             </div>
           ) : (
             <div className="w-full aspect-video">
-              <video
-                ref={videoRef}
+              <ResponsiveVideoPlayer
                 src={HERO_VIDEO_SRC}
                 poster={project.thumbnail}
-                controls
-                loop
-                playsInline
-                style={{ filter: project.cssGradeFilter }}
-                className="h-full w-full object-cover"
+                title={project.title}
+                cssFilter={project.cssGradeFilter}
+                objectFit="cover"
+                startTime={project.videoPreviewStart}
               />
             </div>
           )}

@@ -5,9 +5,11 @@ import {
   PORTFOLIO_ITEMS,
   PortfolioCategory,
   PortfolioItem,
+  getGoogleDriveDirectVideoUrl,
   getGoogleDrivePreviewUrl,
   getInstagramEmbedUrl,
 } from '../data/studioData';
+import { ResponsiveVideoPlayer } from './ResponsiveVideoPlayer';
 
 interface PortfolioShowcaseProps {
   activeCategory?: PortfolioCategory;
@@ -68,8 +70,10 @@ function EditorialProjectPiece({
   const [videoFailed, setVideoFailed] = useState(false);
   const [embedFailed, setEmbedFailed] = useState(false);
 
+  const driveDirectVideoUrl = getGoogleDriveDirectVideoUrl(item.videoUrl);
   const drivePreviewUrl = getGoogleDrivePreviewUrl(item.videoUrl);
-  const directVideoUrl = item.videoUrl && !drivePreviewUrl ? item.videoUrl : null;
+  const directVideoUrl =
+    driveDirectVideoUrl ?? (item.videoUrl && !drivePreviewUrl ? item.videoUrl : null);
   const hasDirectVideo = Boolean(directVideoUrl) && !videoFailed;
   const embedUrl = drivePreviewUrl ?? getInstagramEmbedUrl(item.instagramUrl);
   const canEmbedInline = Boolean(embedUrl) && !embedFailed;
@@ -90,37 +94,37 @@ function EditorialProjectPiece({
         className={`relative w-full overflow-hidden bg-[#F2E8DC] border border-[#DFD3C3] ${aspectClass}`}
       >
         {playerActive && canPlayInline ? (
-          <>
-            <button
-              type="button"
-              onClick={() => setPlayerActive(false)}
-              aria-label={`Close ${item.title} player`}
-              className="absolute top-3 right-3 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#FAF3EB]/95 text-[#141413] border border-[#DFD3C3] shadow-sm hover:bg-[#141413] hover:text-[#FAF3EB] transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+          hasDirectVideo && directVideoUrl ? (
+            <ResponsiveVideoPlayer
+              src={directVideoUrl}
+              poster={item.thumbnail}
+              title={item.title}
+              cssFilter={item.cssGradeFilter}
+              objectPosition={item.imagePosition ?? '50% 50%'}
+              objectFit="cover"
+              onClose={() => setPlayerActive(false)}
+              onExpand={() => {
+                setPlayerActive(false);
+                onInspect(item);
+              }}
+              onError={() => {
+                setVideoFailed(true);
+                if (!canEmbedInline) {
+                  setPlayerActive(false);
+                }
+              }}
+            />
+          ) : embedUrl ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setPlayerActive(false)}
+                aria-label={`Close ${item.title} player`}
+                className="absolute top-3 right-3 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#FAF3EB]/95 text-[#141413] border border-[#DFD3C3] shadow-sm hover:bg-[#141413] hover:text-[#FAF3EB] transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
 
-            {hasDirectVideo && directVideoUrl ? (
-              <video
-                src={directVideoUrl}
-                poster={item.thumbnail}
-                controls
-                autoPlay
-                loop
-                playsInline
-                onError={() => {
-                  setVideoFailed(true);
-                  if (!canEmbedInline) {
-                    setPlayerActive(false);
-                  }
-                }}
-                style={{
-                  filter: item.cssGradeFilter,
-                  objectPosition: item.imagePosition ?? '50% 50%',
-                }}
-                className="h-full w-full object-cover bg-[#0D0D0C]"
-              />
-            ) : embedUrl ? (
               <iframe
                 src={embedUrl}
                 title={`${item.title} — Reel Player`}
@@ -132,8 +136,8 @@ function EditorialProjectPiece({
                 }}
                 className="h-full w-full border-0 bg-[#0D0D0C]"
               />
-            ) : null}
-          </>
+            </>
+          ) : null
         ) : (
           <button
             type="button"

@@ -1,10 +1,13 @@
 {
-  "name": "react-example",
+  "name": "ovracreatives",
+  "homepage": "https://Shadabgsm.github.io/Ovra-site",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
     "start": "NODE_ENV=production node server.ts",
     "build": "vite build",
     "preview": "vite preview",
