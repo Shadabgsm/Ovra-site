@@ -7,8 +7,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    // GitHub Pages repository path
-    base: '/Ovra-site/',
+    // Root '/' for Netlify/custom domains; set GITHUB_PAGES=true for /Ovra-site/ subpath
+    base: process.env.GITHUB_PAGES === 'true' ? '/Ovra-site/' : '/',
 
     plugins: [
       react(),
